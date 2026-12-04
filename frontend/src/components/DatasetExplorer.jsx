@@ -4,6 +4,7 @@ import React, {
 } from "react";
 
 import {
+  API_URL,
   getSamples,
   sampleAdvancedAnalysis
 } from "../api";
@@ -156,11 +157,9 @@ function DatasetExplorer({
     };
 
   const audioUrl =
-    dataset &&
-    category &&
-    file
-      ? `http://localhost:8000/audio/${dataset}/${category}/${file}`
-      : "";
+  dataset && category && file
+    ? `${API_URL}/audio/${dataset}/${category}/${file}`
+    : "";
 
   return (
 
